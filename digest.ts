@@ -6,10 +6,13 @@
  */
 
 import { truncatedResult } from "@pi-atelier/shared-utils/tool-output";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 import { type Entry, fmtTime } from "./core";
 
 /** 提取所有 user/assistant 文本消息，按序列出 */
-export function doDigest(entries: Entry[]) {
+export function doDigest(
+	entries: Entry[],
+): AgentToolResult<Record<string, unknown>> {
 	const lines: string[] = [];
 	let idx = 0;
 

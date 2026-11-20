@@ -14,6 +14,7 @@ import {
 	checkSearchOnly,
 } from "./audit-rules";
 import type { AgentRules, Entry } from "./audit-types";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 
 async function loadRules(sessionCwd?: string): Promise<AgentRules[]> {
 	const rules: AgentRules[] = [];
@@ -47,7 +48,10 @@ async function loadRules(sessionCwd?: string): Promise<AgentRules[]> {
 	return rules;
 }
 
-export async function doAudit(entries: Entry[], sessionCwd?: string) {
+export async function doAudit(
+	entries: Entry[],
+	sessionCwd?: string,
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	const rules = await loadRules(sessionCwd);
 	const allIssues = [
 		...checkBashFileWrite(entries),
@@ -63,7 +67,7 @@ export async function doAudit(entries: Entry[], sessionCwd?: string) {
 	allIssues.sort((a, b) => order[a.severity] - order[b.severity]);
 
 	if (allIssues.length === 0) {
-		return { content: [{ type: "text", text: "✅ 未发现违规问题" }] };
+		return { content: [{ type: "text", text: "✅ 未发现违规问题" }], details: {} };
 	}
 
 	const icon = { error: "🔴", warning: "🟡", info: "ℹ️" };
@@ -96,5 +100,5 @@ export async function doAudit(entries: Entry[], sessionCwd?: string) {
 	for (const r of rules) lines.push(`  - [${r.scope}] ${r.path}`);
 	if (rules.length === 0) lines.push("  (无)");
 
-	return { content: [{ type: "text", text: lines.join("\n") }] };
+	return { content: [{ type: "text", text: lines.join("\n") }], details: {} };
 }

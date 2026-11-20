@@ -6,6 +6,7 @@
  */
 
 import { truncatedResult } from "@pi-atelier/shared-utils/tool-output";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 import type { Entry } from "./core";
 import {
 	fmtTime,
@@ -129,7 +130,7 @@ export function extractKeyDecisions(entries: Entry[]): string[] {
 export async function doTakeover(
 	sessionId: string,
 	recentSteps = 5,
-): Promise<any> {
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	const resolved = await resolveSession(sessionId, undefined);
 	if (!resolved.ok) {
 		return truncatedResult(`❌ 错误: ${resolved.error}`, {

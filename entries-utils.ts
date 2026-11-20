@@ -17,7 +17,7 @@ export function hasToolName(entry: Entry, toolName: string): boolean {
 		Array.isArray(entry.message.content)
 	) {
 		for (const part of entry.message.content) {
-			if (part.type === "toolCall" && matchToolName(toolName, part.name))
+			if (part.type === "toolCall" && matchToolName(toolName, part.name ?? ""))
 				return true;
 		}
 	}

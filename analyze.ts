@@ -3,6 +3,7 @@
  */
 
 import { truncatedResult } from "@pi-atelier/shared-utils/tool-output";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 import { assignBranch, buildEntryMap, findBranchPoints } from "./branches";
 import {
 	type Entry,
@@ -22,7 +23,10 @@ export { doDigest } from "./digest";
 const ANALYZE_MAX_LINES = 500;
 const ANALYZE_MAX_BYTES = 20 * 1024; // 20KB
 
-export function doSummary(entries: Entry[], filepath: string) {
+export function doSummary(
+	entries: Entry[],
+	filepath: string,
+): AgentToolResult<Record<string, unknown>> {
 	const info = getSessionInfoFromEntries(entries, filepath);
 	const summary = extractSummary(entries);
 
@@ -59,7 +63,9 @@ export function doSummary(entries: Entry[], filepath: string) {
 
 export { type DoEntriesOptions, doEntries, extractEntryText } from "./entries";
 
-export function doTimeline(entries: Entry[]) {
+export function doTimeline(
+	entries: Entry[],
+): AgentToolResult<Record<string, unknown>> {
 	const msgEntries = entries.filter((e) => e.type === "message" && e.timestamp);
 
 	// 检测分支
@@ -163,7 +169,7 @@ export async function doChain(
 	entries: Entry[],
 	filepath: string,
 	sessionDir: string,
-) {
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	const sessionId = parseSessionId(filepath);
 	const parentSession = entries.find((e) => e.type === "session")
 		?.parentSession as string | undefined;
@@ -224,7 +230,10 @@ export async function doChain(
 	});
 }
 
-export function doRaw(entries: Entry[], limit: number) {
+export function doRaw(
+	entries: Entry[],
+	limit: number,
+): AgentToolResult<Record<string, unknown>> {
 	const items = entries.slice(-limit);
 	const lines = items.map(
 		(entry, idx) =>
@@ -242,7 +251,9 @@ export function doRaw(entries: Entry[], limit: number) {
 	);
 }
 
-export function doBranches(entries: Entry[]) {
+export function doBranches(
+	entries: Entry[],
+): AgentToolResult<Record<string, unknown>> {
 	const branchPoints = findBranchPoints(entries);
 
 	if (branchPoints.length === 0) {

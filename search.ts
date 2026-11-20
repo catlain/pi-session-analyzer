@@ -5,6 +5,7 @@
 import { readFile, stat } from "node:fs/promises";
 import { basename } from "node:path";
 import { truncatedResult } from "@pi-atelier/shared-utils/tool-output";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 
 // session_search 的输出阈值
 const SEARCH_MAX_LINES = 500;
@@ -43,7 +44,10 @@ function formatToolStats(
 	return `  🛠 ${parts.join(" ")}`;
 }
 
-export async function doList(sessionDir: string, limit: number) {
+export async function doList(
+	sessionDir: string,
+	limit: number,
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	const files = await getSessionFiles(sessionDir);
 	const items = files.slice(0, limit);
 
@@ -123,10 +127,11 @@ export async function doGrep(
 	days?: number,
 	startDate?: string,
 	endDate?: string,
-) {
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	if (!query) {
 		return {
 			content: [{ type: "text", text: "需要搜索关键词 (query 参数)" }],
+			details: {},
 		};
 	}
 
@@ -153,13 +158,11 @@ export async function doGrep(
 
 	const allMatches: Array<{
 		sessionId: string;
-		sessionTime: number;
 		firstMsg: string;
 		matches: Array<{
 			entryIdx: number;
 			role: string;
 			text: string;
-			truncated: number;
 		}>;
 		truncatedCount: number;
 	}> = [];
@@ -192,7 +195,6 @@ export async function doGrep(
 			entryIdx: number;
 			role: string;
 			text: string;
-			truncated: number;
 		}> = [];
 
 		for (let i = 0; i < lines.length; i++) {
@@ -259,6 +261,7 @@ export async function doGrep(
 	if (allMatches.length === 0) {
 		return {
 			content: [{ type: "text", text: `未找到匹配 "${query}" 的内容` }],
+			details: {},
 		};
 	}
 

@@ -8,7 +8,9 @@
 
 import type {
 	AgentToolResult,
+	AgentToolUpdateCallback,
 	ExtensionAPI,
+	ExtensionToolContext,
 } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 import {
@@ -168,9 +170,9 @@ export default function (pi: ExtensionAPI) {
 			_id: string,
 			params: SessionSearchParams,
 			_signal: AbortSignal,
-			_onUpdate: undefined,
-			_ctx: undefined,
-		): Promise<AgentToolResult> {
+			_onUpdate: AgentToolUpdateCallback<Record<string, unknown>> | undefined,
+			_ctx: ExtensionToolContext,
+		): Promise<AgentToolResult<Record<string, unknown>>> {
 			try {
 				const dir = getSessionDir();
 				switch (params.action) {
@@ -234,9 +236,9 @@ export default function (pi: ExtensionAPI) {
 			_id: string,
 			params: SessionAnalyzeParams,
 			_signal: AbortSignal,
-			_onUpdate: undefined,
-			_ctx: undefined,
-		): Promise<AgentToolResult> {
+			_onUpdate: AgentToolUpdateCallback<Record<string, unknown>> | undefined,
+			_ctx: ExtensionToolContext,
+		): Promise<AgentToolResult<Record<string, unknown>>> {
 			try {
 				const dir = getSessionDir();
 				const resolved = await resolveSession(params.sessionId, dir);

@@ -5,6 +5,7 @@
 import * as path from "node:path";
 
 import { truncatedResult } from "@pi-atelier/shared-utils/tool-output";
+import type { AgentToolResult } from "@earendil-works/pi-coding-agent";
 import {
 	extractSummary,
 	extractTimestamp,
@@ -21,10 +22,11 @@ export async function doFile(
 	sessionDir: string,
 	filePath: string,
 	limit: number,
-) {
+): Promise<AgentToolResult<Record<string, unknown>>> {
 	if (!filePath) {
 		return {
 			content: [{ type: "text", text: "需要文件路径 (query 参数)" }],
+			details: {},
 		};
 	}
 
@@ -35,6 +37,7 @@ export async function doFile(
 		editCount: number;
 		writeCount: number;
 		firstMsg: string;
+		operations: Array<{ tool: string; path: string; summary: string }>;
 	}> = [];
 
 	for (const fp of files) {
@@ -95,6 +98,7 @@ export async function doFile(
 	if (results.length === 0) {
 		return {
 			content: [{ type: "text", text: `未找到修改过 "${filePath}" 的会话` }],
+			details: {},
 		};
 	}
 

@@ -194,7 +194,7 @@ export function doEntries(
 	// ── index 详情模式（始终在原始 entries 数组中定位） ────────
 	if (indexVal != null) {
 		// rawEntry=true: 只返回该条完整内容，无上下文、无截断
-		if (limitOrOpts.rawEntry) {
+		if (typeof limitOrOpts === "object" && limitOrOpts.rawEntry) {
 			return truncatedResult(
 				rawEntryDetail(entries, indexVal),
 				{ maxBytes: 50 * 1024 }, // rawEntry 放宽到 50KB
