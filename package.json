@@ -5,7 +5,8 @@
 	"main": "index.ts",
 	"scripts": {
 		"test": "npx vitest run",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "npm run typecheck"
 	},
 	"description": "Session search and analysis extension for pi-coding-agent",
 	"dependencies": {
