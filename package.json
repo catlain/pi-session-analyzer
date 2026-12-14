@@ -13,15 +13,12 @@
 		"@pi-atelier/shared-utils": "^1.0.1"
 	},
 	"peerDependencies": {
-		"@earendil-works/pi-coding-agent": ">=0.74.0"
+		"@earendil-works/pi-coding-agent": "*"
 	},
 	"peerDependenciesMeta": {
 		"@earendil-works/pi-coding-agent": {
 			"optional": true
 		}
-	},
-	"optionalDependencies": {
-		"@earendil-works/pi-coding-agent": ">=0.74.0"
 	},
 	"pi": {
 		"extensions": [
